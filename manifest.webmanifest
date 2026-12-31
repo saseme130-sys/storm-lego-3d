@@ -1,0 +1,24 @@
+{
+  "name": "风暴号：全3D乐高天空突击队",
+  "short_name": "风暴号",
+  "description": "驾驶全金属 3D 乐高风暴号与 5 位船员大战乐高忍者大军",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1864c9",
+  "theme_color": "#1864c9",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
