@@ -1,4 +1,4 @@
-const CACHE_NAME = 'storm-lego-3d-v1';
+const CACHE_NAME = 'storm-lego-3d-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,6 +23,22 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const isNav = event.request.mode === 'navigate' || event.request.url.endsWith('/index.html');
+  if (isNav) {
+    // Network-first for HTML so iPad picks up updates immediately when online, offline fallback when disconnected!
+    event.respondWith(
+      fetch(event.request)
+        .then((resp) => {
+          if (resp && resp.status === 200) {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', clone));
+          }
+          return resp;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
