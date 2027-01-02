@@ -1,4 +1,4 @@
-const CACHE_NAME = 'storm-lego-3d-v12';
+const CACHE_NAME = 'storm-lego-3d-v13';
 const ASSETS = [
   './',
   './index.html',
